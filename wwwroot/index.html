@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper & Forest | Bookshop</title>
+    <style>
+        :root {
+            --paper: #f8f4ec;
+            --beige: #e9ddc9;
+            --green: #294638;
+            --green2: #3c604e;
+            --brown: #76513d;
+            --gold: #b78b58;
+            --ink: #292722;
+            --muted: #766f64;
+            --white: #fffdf9;
+            --line: #e5dccf;
+            --danger: #a44336
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 15px/1.55 Georgia,"Times New Roman",serif
+        }
+
+        button, input, select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0
+        }
+
+        .topbar {
+            background: var(--green);
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            font: 12px Arial,sans-serif;
+            letter-spacing: .4px
+        }
+
+        .header {
+            background: var(--white);
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 5
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--green);
+            letter-spacing: .5px
+        }
+
+            .brand small {
+                display: block;
+                font: 10px Arial,sans-serif;
+                letter-spacing: 3px;
+                color: var(--gold);
+                text-transform: uppercase
+            }
+
+        .nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            font: 13px Arial,sans-serif
+        }
+
+            .nav a {
+                color: var(--ink);
+                text-decoration: none
+            }
+
+                .nav a:hover {
+                    color: var(--gold)
+                }
+
+        .actions {
+            display: flex;
+            gap: 8px
+        }
+
+        .btn {
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 3px;
+            font: 13px Arial,sans-serif
+        }
+
+            .btn:hover {
+                background: var(--green2)
+            }
+
+            .btn.alt {
+                background: var(--beige);
+                color: var(--green)
+            }
+
+            .btn.outline {
+                background: transparent;
+                border: 1px solid var(--green);
+                color: var(--green)
+            }
+
+            .btn.danger {
+                background: var(--danger)
+            }
+
+        .hero {
+            margin: 28px 5%;
+            background: var(--beige);
+            min-height: 285px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            padding: 38px 6%;
+            border-radius: 5px;
+            overflow: hidden
+        }
+
+        .eyebrow {
+            font: 11px Arial,sans-serif;
+            letter-spacing: 2px;
+            color: var(--brown);
+            text-transform: uppercase
+        }
+
+        .hero h1 {
+            font-size: clamp(35px,5vw,58px);
+            line-height: 1.05;
+            color: var(--green);
+            margin: 12px 0
+        }
+
+        .hero p {
+            color: #5c554b;
+            max-width: 470px
+        }
+
+        .hero-art {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transform: rotate(-4deg)
+        }
+
+            .hero-art span {
+                display: block;
+                width: 92px;
+                height: 145px;
+                background: var(--green);
+                box-shadow: 8px 8px 0 #c6b69d;
+                border-radius: 3px;
+                color: #f8f4ec;
+                text-align: center;
+                padding: 25px 8px;
+                font-size: 16px
+            }
+
+                .hero-art span:nth-child(2) {
+                    background: var(--brown);
+                    transform: translateY(-16px)
+                }
+
+                .hero-art span:nth-child(3) {
+                    background: #9b7954;
+                    transform: translateY(10px)
+                }
+
+        .section {
+            padding: 20px 5% 45px
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 18px
+        }
+
+        .section h2 {
+            font-size: 28px;
+            color: var(--green);
+            margin: 0
+        }
+
+        .filters {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+            .filters input, .filters select, .field input, .field select {
+                padding: 11px 12px;
+                border: 1px solid var(--line);
+                background: var(--white);
+                border-radius: 3px;
+                color: var(--ink)
+            }
+
+            .filters input {
+                min-width: 220px;
+                flex: 1
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 20px
+        }
+
+        .book {
+            background: var(--white);
+            border: 1px solid var(--line);
+            padding: 13px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .cover {
+            height: 205px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: #f8f4ec;
+            font-size: 23px;
+            line-height: 1.15;
+            box-shadow: 4px 5px 0 #d7cbb9;
+            margin-bottom: 14px;
+            white-space: normal
+        }
+
+            .cover small {
+                display: block;
+                font: 11px Arial,sans-serif;
+                margin-top: 12px;
+                letter-spacing: 1px
+            }
+
+            .cover.c1 {
+                background: linear-gradient(145deg,#46644c,#1f392d)
+            }
+
+            .cover.c2 {
+                background: linear-gradient(145deg,#442e35,#17151b)
+            }
+
+            .cover.c3 {
+                background: linear-gradient(145deg,#687b78,#293d3c)
+            }
+
+            .cover.c4 {
+                background: linear-gradient(145deg,#875f48,#392c27)
+            }
+
+            .cover.c5 {
+                background: linear-gradient(145deg,#a47d52,#5b4330)
+            }
+
+            .cover.c6 {
+                background: linear-gradient(145deg,#667b8a,#2e4553)
+            }
+
+        .book h3 {
+            font-size: 18px;
+            margin: 0 0 3px;
+            color: var(--green)
+        }
+
+        .author, .category {
+            font: 12px Arial,sans-serif;
+            color: var(--muted)
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--brown);
+            margin: 10px 0
+        }
+
+        .book .btn {
+            margin-top: auto
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            grid-column: 1/-1
+        }
+
+        .footer {
+            background: var(--green);
+            color: #f8f4ec;
+            padding: 35px 5%;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+            .footer small {
+                color: #d7cbb9
+            }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #171b18aa;
+            z-index: 20;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .modal.show {
+                display: flex
+            }
+
+        .panel {
+            background: var(--white);
+            width: min(650px,100%);
+            max-height: 90vh;
+            overflow: auto;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 15px 60px #0003
+        }
+
+            .panel h2 {
+                color: var(--green);
+                margin-top: 0
+            }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 12px 0;
+            font: 13px Arial,sans-serif
+        }
+
+            .field input, .field select {
+                width: 100%
+            }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .close {
+            float: right;
+            background: transparent;
+            color: var(--muted);
+            font-size: 24px
+        }
+
+        .cart-line {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding: 12px 0
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+            .qty button {
+                background: var(--beige);
+                padding: 5px 9px;
+                color: var(--green)
+            }
+
+        .totals {
+            margin: 15px 0 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 12px
+        }
+
+        .totalrow {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0
+        }
+
+            .totalrow.final {
+                font-size: 19px;
+                font-weight: bold;
+                color: var(--green)
+            }
+
+        .notice {
+            padding: 10px;
+            background: #edf2eb;
+            color: var(--green);
+            font: 13px Arial,sans-serif;
+            margin: 10px 0
+        }
+
+        .error {
+            color: var(--danger);
+            font: 13px Arial,sans-serif
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .receipt {
+            border: 1px dashed var(--gold);
+            padding: 20px
+        }
+
+            .receipt h2 {
+                text-align: center
+            }
+
+            .receipt table {
+                width: 100%;
+                border-collapse: collapse
+            }
+
+            .receipt td {
+                padding: 7px;
+                border-bottom: 1px solid var(--line)
+            }
+
+        @media(max-width:850px) {
+            .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .nav {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-art {
+                margin-top: 25px
+            }
+        }
+
+        @media(max-width:500px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px
+            }
+
+            .cover {
+                height: 165px;
+                font-size: 18px
+            }
+
+            .header {
+                padding: 13px 4%
+            }
+
+            .brand {
+                font-size: 20px
+            }
+
+            .actions .btn {
+                padding: 9px
+            }
+
+            .hero {
+                margin: 15px 4%;
+                padding: 25px
+            }
+
+            .section {
+                padding: 15px 4% 30px
+            }
+
+            .row {
+                grid-template-columns: 1fr
+            }
+
+            .footer {
+                display: block
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden
+            }
+
+            .receipt, .receipt * {
+                visibility: visible
+            }
+
+            .receipt {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 0
+            }
+
+            .no-print {
+                display: none !important
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar"><span>CURATED STORIES · THOUGHTFUL FINDS</span><span>Free delivery on orders of EGP 500+</span></div>
+    <header class="header">
+        <div class="brand">Paper & Forest<small>Stories worth getting lost in</small></div>
+        <nav class="nav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#footer">Contact</a></nav>
+        <div class="actions"><button class="btn alt" id="accountBtn">Log in</button><button class="btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button></div>
+    </header>
+    <section class="hero">
+        <div><div class="eyebrow">A little escape, a new perspective</div><h1>Find your next<br>favorite story.</h1><p>Thoughtfully selected books for curious minds, quiet evenings, and every chapter in between.</p><a class="btn" href="#shop" style="display:inline-block;text-decoration:none">Explore the collection</a></div>
+        <div class="hero-art" aria-hidden="true"><span>THE<br>SECRET<br>GARDEN</span><span>OLD<br>STORIES</span><span>NEW<br>WORLDS</span></div>
+    </section>
+    <section class="section" id="shop">
+        <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Books to browse</h2></div><span class="category" id="resultCount"></span></div>
+        <div class="filters"><input id="search" placeholder="Search by title or author..." aria-label="Search books"><select id="category"><option value="All">All categories</option><option>Classic Fiction</option><option>Gothic Fiction</option><option>Romance</option><option>Fantasy</option><option>Fiction</option><option>Self-development</option></select><select id="sort"><option value="default">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+        <div class="grid" id="bookGrid"></div>
+    </section>
+    <section class="section" id="about" style="background:#efe7da"><div class="eyebrow">Our little corner</div><h2>More than just books.</h2><p style="max-width:650px">Paper & Forest is a demo bookshop created for a Software Engineering project. Browse the collection, build your basket, and try the checkout flow.</p></section>
+    <footer class="footer" id="footer"><div><strong style="font-size:22px">Paper & Forest</strong><br><small>Stories worth getting lost in.</small></div><div><strong>Need help?</strong><br><small>Contact: hello@paperandforest.demo<br>Demo storefront · Egypt</small></div></footer>
+
+    <div class="modal" id="authModal"><div class="panel"><button class="close" data-close="authModal">×</button><h2 id="authTitle">Log in</h2><div class="notice">Demo account only. Your details are stored in this browser.</div><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required></div><div class="field"><label for="authPassword">Password (minimum 6 characters)</label><input id="authPassword" type="password" minlength="6" required></div><div class="field hidden" id="nameField"><label for="authName">Full name</label><input id="authName"></div><p class="error" id="authError"></p><button class="btn" type="submit" id="authSubmit">Log in</button></form><p><button class="btn outline" id="switchAuth">Create a new account</button></p></div></div>
+
+    <div class="modal" id="cartModal"><div class="panel"><button class="close" data-close="cartModal">×</button><h2>Your basket</h2><div id="cartLines"></div><div id="cartTotals" class="totals"></div><button class="btn" id="checkoutBtn">Go to billing</button><button class="btn alt" data-close="cartModal">Continue shopping</button></div></div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="panel">
+            <button class="close" data-close="checkoutModal">×</button><h2>Billing & delivery</h2><div id="checkoutSummary" class="notice"></div><form id="checkoutForm">
+                <div class="field"><label for="customerName">Customer name</label><input id="customerName" required></div><div class="field"><label for="customerEmail">Email</label><input id="customerEmail" type="email" required></div><div class="field"><label for="address">Address (for delivery)</label><input id="address" placeholder="Street, area, city"></div>
+                <div class="field"><label>Delivery method</label><select id="delivery"><option value="delivery">Home delivery — EGP 30</option><option value="pickup">University pickup — Free</option></select></div>
+                <div class="field"><label>Payment method</label><select id="payment"><option value="cod">Pay on delivery</option><option value="card">Card (demo only)</option></select></div>
+                <div id="cardFields" class="hidden"><div class="notice">Demo only: no real payment is processed. Do not enter real card details.</div><div class="field"><label for="cardNumber">Test card number</label><input id="cardNumber" inputmode="numeric" placeholder="Any 16 digits" maxlength="19"></div><div class="row"><div class="field"><label for="cardExpiry">Expiry (MM/YY)</label><input id="cardExpiry" placeholder="12/30"></div><div class="field"><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123"></div></div></div>
+                <p class="error" id="checkoutError"></p><button class="btn" type="submit">Confirm order</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="receiptModal"><div class="panel"><button class="close no-print" data-close="receiptModal">×</button><div id="receiptContent" class="receipt"></div><div class="no-print" style="display:flex;gap:10px;margin-top:15px"><button class="btn" id="printReceipt">Print / Save as PDF</button><button class="btn alt" data-close="receiptModal">Close</button></div></div></div>
+    <script>
+let books=[];
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let users=read("pf_users",[]),currentUser=read("pf_currentUser",null),cart=read("pf_cart",{}),orders=read("pf_orders",[]);
+let authMode="login";
+function save(){localStorage.setItem("pf_users",JSON.stringify(users));localStorage.setItem("pf_currentUser",JSON.stringify(currentUser));localStorage.setItem("pf_cart",JSON.stringify(cart));localStorage.setItem("pf_orders",JSON.stringify(orders))}
+function money(n){return "EGP "+Number(n).toFixed(2)}
+function openModal(id){$(id).classList.add("show")}function closeModal(id){$(id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+function renderBooks(){let list=books.filter(b=>(b.title+" "+b.author).toLowerCase().includes($("search").value.toLowerCase())&&($("category").value==="All"||b.category===$("category").value));if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);$("resultCount").textContent=list.length+" books";$("bookGrid").innerHTML=list.length?list.map(b=>`<article class="book"><div class="cover ${b.cover}">${b.title}<small>${b.author}</small></div><h3>${b.title}</h3><div class="author">${b.author}</div><div class="category">${b.category}</div><div class="price">${money(b.price)}</div><button class="btn" onclick="addToCart(${b.id})">Add to cart</button></article>`).join(""):'<div class="empty">No books found. Try another search.</div>'}
+["search","category","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderBooks));
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();renderCartCount();toast("Added to your basket.");}
+function renderCartCount(){$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);$("accountBtn").textContent=currentUser?currentUser.name.split(" ")[0]:"Log in"}
+function subtotal(){return Object.entries(cart).reduce((sum,[id,q])=>sum+(books.find(b=>b.id==id)?.price||0)*q,0)}
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0);$("cartLines").innerHTML=entries.length?entries.map(([id,q])=>{let b=books.find(x=>x.id==id);return `<div class="cart-line"><div><strong>${b.title}</strong><br><small>${money(b.price)} each</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div><button class="btn danger" onclick="removeItem(${id})">×</button></div>`}).join(""):'<div class="empty">Your basket is empty.</div>';let sub=subtotal();$("cartTotals").innerHTML=`<div class="totalrow"><span>Subtotal</span><strong>${money(sub)}</strong></div><div class="totalrow"><span>Delivery (calculated at billing)</span><strong>${sub>=500?"Free if delivered": "EGP 30 / free pickup"}</strong></div>`;$("checkoutBtn").disabled=!entries.length}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];save();renderCart();renderCartCount()}
+function removeItem(id){delete cart[id];save();renderCart();renderCartCount()}
+$("cartBtn").onclick=()=>{renderCart();openModal("cartModal")};
+$("accountBtn").onclick=()=>{if(currentUser){if(confirm("Log out of your account?")){currentUser=null;save();renderCartCount();toast("You have logged out.")}}else{authMode="login";updateAuth();openModal("authModal")}};
+function updateAuth(){$("authTitle").textContent=authMode==="login"?"Log in":"Create account";$("authSubmit").textContent=authMode==="login"?"Log in":"Register";$("nameField").classList.toggle("hidden",authMode==="login");$("authName").required=authMode==="register";$("switchAuth").textContent=authMode==="login"?"Create a new account":"I already have an account";$("authError").textContent=""}
+$("switchAuth").onclick=()=>{authMode=authMode==="login"?"register":"login";updateAuth()};
+$("authForm").onsubmit=e=>{e.preventDefault();let email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim();if(authMode==="register"){if(!name){$("authError").textContent="Please enter your name.";return}if(users.some(u=>u.email===email)){$("authError").textContent="This email is already registered.";return}users.push({name,email,password});currentUser={name,email}}else{let user=users.find(u=>u.email===email&&u.password===password);if(!user){$("authError").textContent="Email or password is incorrect.";return}currentUser={name:user.name,email:user.email}}save();renderCartCount();closeModal("authModal");toast("Welcome, "+currentUser.name+"!");};
+$("checkoutBtn").onclick=()=>{if(!currentUser){closeModal("cartModal");authMode="login";updateAuth();openModal("authModal");toast("Please log in before billing.");return}closeModal("cartModal");$("customerName").value=currentUser.name;$("customerEmail").value=currentUser.email;updateCheckoutSummary();openModal("checkoutModal")};
+function updateCheckoutSummary(){let sub=subtotal(),delivery=$("delivery").value==="delivery"?(sub>=500?0:30):0,tax=sub*.14;$("checkoutSummary").innerHTML=`Subtotal: ${money(sub)} · Tax 14%: ${money(tax)} · Delivery: ${money(delivery)} · <strong>Total: ${money(sub+tax+delivery)}</strong>`}
+$("delivery").onchange=()=>{ $("address").required=$("delivery").value==="delivery";updateCheckoutSummary()};
+$("payment").onchange=()=>{$("cardFields").classList.toggle("hidden",$("payment").value!=="card")};
+$("checkoutForm").onsubmit=async e=>{e.preventDefault();$("checkoutError").textContent="";if(!Object.keys(cart).length){$("checkoutError").textContent="Your basket is empty.";return}let deliveryMode=$("delivery").value,sub=subtotal(),shipping=deliveryMode==="delivery"?(sub>=500?0:30):0,tax=sub*.14,total=sub+shipping+tax;if(deliveryMode==="delivery"&&!$("address").value.trim()){$("checkoutError").textContent="Please enter your delivery address.";return}if($("payment").value==="card"){let num=$("cardNumber").value.replace(/\s/g,"");if(!/^\d{16}$/.test(num)||! /^\d{2}\/\d{2}$/.test($("cardExpiry").value)||!/^\d{3,4}$/.test($("cardCvv").value)){$("checkoutError").textContent="Enter valid demo card fields (16 digits, MM/YY, 3–4 digit CVV).";return}}
+let order={number:"PF-"+Date.now().toString().slice(-8),date:new Date().toLocaleString(),name:$("customerName").value,email:$("customerEmail").value,delivery:deliveryMode,address:$("address").value,payment:$("payment").value,items:Object.entries(cart).map(([id,q])=>({book:books.find(b=>b.id==id).title,price:books.find(b=>b.id==id).price,qty:q})),subtotal:sub,tax,shipping,total};try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(order)});const saved=await r.json();if(saved.number)order.number=saved.number}catch(err){console.warn("Server not reachable, the order stayed in the browser only.")}
+orders.push(order);cart={};save();renderCartCount();renderReceipt(order);closeModal("checkoutModal");openModal("receiptModal")};
+function renderReceipt(o){$("receiptContent").innerHTML=`<h2>Paper & Forest</h2><p style="text-align:center">Order receipt</p><p><strong>Order:</strong> ${o.number}<br><strong>Date:</strong> ${o.date}<br><strong>Customer:</strong> ${o.name}<br><strong>Email:</strong> ${o.email}</p><p><strong>Delivery:</strong> ${o.delivery==="pickup"?"University pickup":"Home delivery"}<br><strong>Address:</strong> ${o.delivery==="pickup"?"University pickup":o.address}<br><strong>Payment:</strong> ${o.payment==="cod"?"Pay on delivery":"Demo card (not charged)"}</p><table>${o.items.map(i=>`<tr><td>${i.book} × ${i.qty}</td><td style="text-align:right">${money(i.price*i.qty)}</td></tr>`).join("")}</table><div class="totals"><div class="totalrow"><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div class="totalrow"><span>Tax (14%)</span><span>${money(o.tax)}</span></div><div class="totalrow"><span>Delivery</span><span>${money(o.shipping)}</span></div><div class="totalrow final"><span>Total</span><span>${money(o.total)}</span></div></div><p style="text-align:center">Thank you for shopping with us.</p>`}
+$("printReceipt").onclick=()=>window.print();
+function toast(msg){let n=document.createElement("div");n.className="notice";n.textContent=msg;n.style.cssText="position:fixed;bottom:18px;right:18px;z-index:50;box-shadow:0 4px 20px #0002";document.body.appendChild(n);setTimeout(()=>n.remove(),2200)}
+$("address").required=true;
+async function loadBooks(){
+          try{
+            const res=await fetch("/api/books");
+            books=await res.json();
+            renderBooks();renderCartCount();
+          }catch(err){
+            $("bookGrid").innerHTML='<div class="empty">Could not load the catalogue. Make sure the program is running, then refresh.</div>';
+          }
+}
+loadBooks();renderCartCount();
+    </script>
+</body>
+</html>
